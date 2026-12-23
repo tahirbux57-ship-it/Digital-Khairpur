@@ -34,7 +34,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="hero"><h1>Be part of a better Khairpur.</h1><p>A simple community project to share useful information, highlight local needs and connect people with opportunities.</p></div>
 </header>
 <main>
- <div class="notice"><strong>Prototype notice:</strong> This is an early demo, not an official government service. Reports are not automatically sent to authorities or stored on a central server.</div>
+ <div class="notice"><strong>Community service notice:</strong> Digital Khairpur is an independent community project, not an official government service. Reports are stored for review by authorized project admins and are not automatically sent to government authorities.</div>
  <div class="grid">
   <section class="card"><div class="tile"><div class="emoji">📍</div><div><h2>Report a local issue</h2><p>Prepare a clear report about roads, water, drainage, waste or streetlights.</p></div></div><div class="actions"><a class="btn" href="#report">Create a report</a></div></section>
   <section class="card"><div class="tile"><div class="emoji">🎓</div><div><h2>Learning & opportunities</h2><p>Find scholarships, training, internships and learning resources.</p></div></div><div class="actions"><a class="btn secondary" href="#opportunities">Explore resources</a></div></section>
@@ -86,4 +86,5 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{reportText
 document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('vname').value.trim(),area=document.getElementById('varea').value.trim(),skill=document.getElementById('vskill').value;const subject=encodeURIComponent('Digital Khairpur volunteer interest');const body=encodeURIComponent('Name: '+name+'\\nArea: '+(area||'Not specified')+'\\nInterest: '+skill+'\\n\\nI understand this is an independent community project.');location.href='mailto:tahirbux57@gmail.com?subject='+subject+'&body='+body;});
 \nif('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+<script type="module" src="./supabase-integration.js"></script>
 </body></html>
