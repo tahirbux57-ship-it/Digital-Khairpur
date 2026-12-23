@@ -1,0 +1,8 @@
+{
+  "appId": "pk.digitalkhairpur.app",
+  "appName": "Digital Khairpur",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
