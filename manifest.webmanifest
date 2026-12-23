@@ -1,0 +1,10 @@
+{
+  "name": "Digital Khairpur",
+  "short_name": "Digital Khairpur",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#145c48",
+  "description": "Community information and local issue reporting prototype.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
