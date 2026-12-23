@@ -1,4 +1,4 @@
-name: Build Digital Khairpur Android APK
+name: Build Digital Khairpur Android
 on:
   workflow_dispatch:
   push:
@@ -8,6 +8,7 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
+      - 'assets/**'
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.json'
@@ -24,7 +25,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -38,11 +39,17 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Generate app icons
+        run: npm run android:icons
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Build release Android App Bundle
+        run: cd android && ./gradlew bundleRelease
+      - name: Upload Android builds
         uses: actions/upload-artifact@v4
         with:
-          name: digital-khairpur-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: digital-khairpur-android-builds
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
           retention-days: 30
