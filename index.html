@@ -55,6 +55,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <section class="card"><div class="tile"><div class="emoji">🤝</div><div><h2>Volunteer</h2><p>Help with verified community information, awareness and clean-up activities.</p></div></div><p class="small" style="margin-top:10px">Start with a trusted adult, school or registered local organization. Do not organize public activities alone.</p></section>
   <section class="card"><div class="tile"><div class="emoji">💡</div><div><h2>Suggest an idea</h2><p>Tell the project team what information or feature would help your area.</p></div></div><div class="actions"><a class="btn secondary" href="mailto:tahirbux57@gmail.com?subject=Digital%20Khairpur%20suggestion">Email a suggestion</a></div></section>
  </div>
+
+  <section class="card wide" id="projects"><h2>🏗️ Khairpur development directory</h2><p>Use this space to track public improvement ideas and verified project information. Entries below are suggestions, not confirmed government projects.</p>
+   <div class="resource"><strong>Clean streets & waste management</strong><p>Community idea: map recurring waste points and coordinate clean-up with the relevant local body.</p></div>
+   <div class="resource"><strong>Safe drinking water</strong><p>Community idea: document public water-supply gaps and share verified updates from responsible departments.</p></div>
+   <div class="resource"><strong>School facilities</strong><p>Community idea: collect public information about school facilities, libraries and access to learning.</p></div>
+   <div class="resource"><strong>Roads, drainage & streetlights</strong><p>Community idea: record location-based observations without publishing private details or unverified accusations.</p></div>
+  </section>
+  <section class="card wide" id="jobs"><h2>💼 Jobs, internships & skills</h2>
+   <div class="resource"><strong>NAVTTC training</strong><p>Check current skills courses and age requirements.</p><a href="https://navttc.gov.pk/" target="_blank" rel="noopener">Official NAVTTC website ↗</a></div>
+   <div class="resource"><strong>National Job Portal</strong><p>Government vacancies; read each advertisement for qualifications and age limits.</p><a href="https://njp.gov.pk/" target="_blank" rel="noopener">Official job portal ↗</a></div>
+   <div class="resource"><strong>Pakistan Youth Portal</strong><p>Explore youth programmes, internships and eligibility details.</p><a href="https://pmyp.gov.pk/" target="_blank" rel="noopener">Official PMYP website ↗</a></div>
+   <div class="resource"><strong>HEC scholarships</strong><p>Scholarship notices and application guidance.</p><a href="https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx" target="_blank" rel="noopener">Official HEC website ↗</a></div>
+   <p class="small">Never pay an agent for an internship or job application without verifying the opportunity directly with the organization. Under-18 applicants must check age rules and involve a parent/guardian.</p>
+  </section>
+  <section class="card" id="volunteer"><h2>🤝 Volunteer interest</h2><p>Interested in helping with community research, translation, awareness or clean-up planning?</p>
+   <form id="volunteerForm"><label for="vname">First name or nickname</label><input id="vname" maxlength="50" required placeholder="Your name"><label for="varea">Area (optional)</label><input id="varea" maxlength="80" placeholder="Village / UC"><label for="vskill">How would you like to help?</label><select id="vskill"><option>Community research</option><option>Design & social media</option><option>Translation</option><option>Education support</option><option>Clean-up awareness</option><option>Other</option></select><div class="actions"><button type="submit">Send volunteer interest</button></div><p class="small">This opens your email app; it does not create a central volunteer database. If under 18, get parent/guardian permission before sharing contact details or joining activities.</p></form>
+  </section>
+  <section class="card"><h2>💡 Suggest a feature</h2><p>Tell us what should be added to Digital Khairpur.</p><div class="actions"><a class="btn secondary" href="mailto:tahirbux57@gmail.com?subject=Digital%20Khairpur%20feature%20idea">Email your idea</a></div></section>
 </main>
 <footer>Digital Khairpur • Independent youth-led prototype<br>Not affiliated with any government department.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -64,6 +82,8 @@ const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.sty
 function buildReport(){const c=document.getElementById('category').value,a=document.getElementById('area').value.trim(),d=document.getElementById('details').value.trim();if(!c||!d){toast('Please select an issue and describe it.');return ''}return 'DIGITAL KHAIRPUR — COMMUNITY REPORT\\nIssue: '+c+'\\nArea: '+(a||'Not specified')+'\\nDetails: '+d+'\\n\\nPlease verify this report before taking action. This is a community-submitted observation, not an official complaint.'}
 document.getElementById('reportForm').addEventListener('submit',async e=>{e.preventDefault();reportText=buildReport();if(!reportText)return;if(navigator.share){try{await navigator.share({title:'Digital Khairpur report',text:reportText});toast('Share sheet opened. Choose a contact or app.')}catch(err){if(err.name!=='AbortError')toast('Sharing was not available. Use Copy report text.')}}else{try{await navigator.clipboard.writeText(reportText);toast('Report copied. Paste it into WhatsApp or email.')}catch(err){toast('Use the Copy report text button.')}}});
 document.getElementById('copyBtn').addEventListener('click',async()=>{reportText=buildReport();if(!reportText)return;try{await navigator.clipboard.writeText(reportText);toast('Report copied. You can paste it into WhatsApp.')}catch(err){toast('Copy not available in this browser.')}});
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('vname').value.trim(),area=document.getElementById('varea').value.trim(),skill=document.getElementById('vskill').value;const subject=encodeURIComponent('Digital Khairpur volunteer interest');const body=encodeURIComponent('Name: '+name+'\\nArea: '+(area||'Not specified')+'\\nInterest: '+skill+'\\n\\nI understand this is an independent community project.');location.href='mailto:tahirbux57@gmail.com?subject='+subject+'&body='+body;});
+\nif('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
