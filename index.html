@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c48">
+<meta name="description" content="Digital Khairpur — community information and local issue reporting prototype.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Digital Khairpur</title>
+<style>
+:root{--green:#145c48;--green2:#1d8064;--ink:#17352d;--muted:#63756f;--bg:#f4f8f5;--line:#dce8e1;--white:#fff;--gold:#e8b85b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#104c3c,#218365);color:#fff;padding:22px max(18px,calc((100% - 1000px)/2)) 28px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px}.tag{font-size:12px;opacity:.82}
+.hero{max-width:1000px;margin:25px auto 0}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 10px}.hero p{max-width:620px;color:#e4f2eb;margin:0}
+main{max-width:1000px;margin:22px auto;padding:0 16px 50px}.notice{background:#fff8e8;border:1px solid #f1dfb6;border-radius:14px;padding:12px 14px;color:#76551d;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px #1d50350a}.wide{grid-column:1/-1}
+h2{font-size:20px;margin:0 0 12px}.card p{margin:0;color:var(--muted)}.tile{display:flex;gap:12px;align-items:flex-start}.emoji{width:42px;height:42px;border-radius:13px;background:#e8f4ed;display:grid;place-items:center;font-size:22px;flex:none}
+button,.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#eaf3ee;color:var(--green)}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #e8b85b;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+label{display:block;font-weight:650;margin:12px 0 6px;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbdcd2;border-radius:11px;background:white;color:var(--ink);font:inherit}textarea{min-height:105px;resize:vertical}
+.small{font-size:12px;color:var(--muted)}.resource{padding:12px 0;border-top:1px solid var(--line)}.resource:first-of-type{border-top:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17352d;color:white;padding:11px 16px;border-radius:99px;display:none;max-width:90%;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">🌿</div><div><div class="brand">Digital Khairpur</div><div class="tag">Community • Information • Positive change</div></div></div>
+ <div class="hero"><h1>Be part of a better Khairpur.</h1><p>A simple community project to share useful information, highlight local needs and connect people with opportunities.</p></div>
+</header>
+<main>
+ <div class="notice"><strong>Prototype notice:</strong> This is an early demo, not an official government service. Reports are not automatically sent to authorities or stored on a central server.</div>
+ <div class="grid">
+  <section class="card"><div class="tile"><div class="emoji">📍</div><div><h2>Report a local issue</h2><p>Prepare a clear report about roads, water, drainage, waste or streetlights.</p></div></div><div class="actions"><a class="btn" href="#report">Create a report</a></div></section>
+  <section class="card"><div class="tile"><div class="emoji">🎓</div><div><h2>Learning & opportunities</h2><p>Find scholarships, training, internships and learning resources.</p></div></div><div class="actions"><a class="btn secondary" href="#opportunities">Explore resources</a></div></section>
+  <section class="card wide" id="report"><h2>📝 Create a community report</h2><p>Do not include private information, identity numbers or allegations against individuals. Share only what you have personally observed.</p>
+   <form id="reportForm"><label for="category">Issue type</label><select id="category" required><option value="">Choose a category</option><option>Water supply</option><option>Road damage</option><option>Drainage / sewage</option><option>Garbage / cleanliness</option><option>Streetlight</option><option>School / education</option><option>Other public issue</option></select>
+    <label for="area">Area / village / UC (optional)</label><input id="area" maxlength="90" placeholder="e.g. village or union council">
+    <label for="details">What is the issue?</label><textarea id="details" maxlength="700" required placeholder="Describe the problem clearly, including a nearby public landmark if useful."></textarea>
+    <div class="actions"><button type="submit">Prepare report to share</button><button class="secondary" type="button" id="copyBtn">Copy report text</button></div><p class="small" style="margin-top:10px">Your report stays on this device until you choose to share or copy it. This prototype does not upload it.</p>
+   </form>
+  </section>
+  <section class="card wide" id="opportunities"><h2>📚 Useful opportunities</h2>
+   <div class="resource"><strong>HEC Scholarships</strong><p>Check official scholarship announcements and eligibility.</p><a href="https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx" target="_blank" rel="noopener">Open HEC scholarships ↗</a></div>
+   <div class="resource"><strong>National Vocational & Technical Training Commission</strong><p>Explore skills and vocational training information.</p><a href="https://navttc.gov.pk/" target="_blank" rel="noopener">Open NAVTTC ↗</a></div>
+   <div class="resource"><strong>Sindh Education Foundation</strong><p>Education programmes and information in Sindh.</p><a href="https://www.sef.org.pk/" target="_blank" rel="noopener">Open SEF ↗</a></div>
+   <div class="resource"><strong>Pakistan Youth Portal</strong><p>Look for youth programmes and opportunities; check each programme's age criteria.</p><a href="https://pmyp.gov.pk/" target="_blank" rel="noopener">Open PMYP ↗</a></div>
+   <p class="small">External links belong to their respective organizations. Always verify current dates and eligibility on official websites.</p>
+  </section>
+  <section class="card"><div class="tile"><div class="emoji">🤝</div><div><h2>Volunteer</h2><p>Help with verified community information, awareness and clean-up activities.</p></div></div><p class="small" style="margin-top:10px">Start with a trusted adult, school or registered local organization. Do not organize public activities alone.</p></section>
+  <section class="card"><div class="tile"><div class="emoji">💡</div><div><h2>Suggest an idea</h2><p>Tell the project team what information or feature would help your area.</p></div></div><div class="actions"><a class="btn secondary" href="mailto:tahirbux57@gmail.com?subject=Digital%20Khairpur%20suggestion">Email a suggestion</a></div></section>
+ </div>
+</main>
+<footer>Digital Khairpur • Independent youth-led prototype<br>Not affiliated with any government department.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+let reportText='';
+const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+function buildReport(){const c=document.getElementById('category').value,a=document.getElementById('area').value.trim(),d=document.getElementById('details').value.trim();if(!c||!d){toast('Please select an issue and describe it.');return ''}return 'DIGITAL KHAIRPUR — COMMUNITY REPORT\\nIssue: '+c+'\\nArea: '+(a||'Not specified')+'\\nDetails: '+d+'\\n\\nPlease verify this report before taking action. This is a community-submitted observation, not an official complaint.'}
+document.getElementById('reportForm').addEventListener('submit',async e=>{e.preventDefault();reportText=buildReport();if(!reportText)return;if(navigator.share){try{await navigator.share({title:'Digital Khairpur report',text:reportText});toast('Share sheet opened. Choose a contact or app.')}catch(err){if(err.name!=='AbortError')toast('Sharing was not available. Use Copy report text.')}}else{try{await navigator.clipboard.writeText(reportText);toast('Report copied. Paste it into WhatsApp or email.')}catch(err){toast('Use the Copy report text button.')}}});
+document.getElementById('copyBtn').addEventListener('click',async()=>{reportText=buildReport();if(!reportText)return;try{await navigator.clipboard.writeText(reportText);toast('Report copied. You can paste it into WhatsApp.')}catch(err){toast('Copy not available in this browser.')}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
