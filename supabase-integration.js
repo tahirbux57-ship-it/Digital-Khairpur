@@ -11,9 +11,9 @@ panel.innerHTML = `
   <p>Sign in to manage your account. Community reports and volunteer interests are stored securely in this project's database.</p>
   <div id="auth-status" class="small" aria-live="polite">Checking sign-in…</div>
   <form id="auth-form">
-    <label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" required>
+    <label for="auth-email">Admin / account email</label><input id="auth-email" type="email" autocomplete="email" value="tahirbux57@gmail.com" required>
     <label for="auth-password">Password</label><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required>
-    <div class="actions"><button type="submit" id="login-btn">Sign in</button><button class="secondary" type="button" id="signup-btn">Create account</button><button class="secondary" type="button" id="logout-btn" hidden>Sign out</button></div>
+    <div class="actions"><button type="submit" id="login-btn">Sign in</button><button class="secondary" type="button" id="google-btn">Continue with Google</button><button class="secondary" type="button" id="signup-btn">Create account</button><button class="secondary" type="button" id="logout-btn" hidden>Sign out</button></div><p class="small">Admin access is granted by the account role in Supabase. Sign in with the email assigned the admin role.</p>
   </form>
   <div id="admin-area" hidden>
     <hr><h2>Admin: submitted community reports</h2><p class="small">Only accounts manually granted the admin role in Supabase can view or update all submissions.</p>
@@ -46,7 +46,7 @@ async function refreshSession(){
     statusEl.textContent="Signed in as "+session.user.email;
     panel.querySelector("#logout-btn").hidden=false;
     panel.querySelector("#login-btn").hidden=true;
-    panel.querySelector("#signup-btn").hidden=true;
+    panel.querySelector("#signup-btn").hidden=true;\n    panel.querySelector("#google-btn").hidden=true;
     const {data:profile}=await supabase.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
     adminArea.hidden=profile?.role!=="admin";
     if(!adminArea.hidden)loadReports();
@@ -54,7 +54,7 @@ async function refreshSession(){
     statusEl.textContent="You are not signed in.";
     panel.querySelector("#logout-btn").hidden=true;
     panel.querySelector("#login-btn").hidden=false;
-    panel.querySelector("#signup-btn").hidden=false;
+    panel.querySelector("#signup-btn").hidden=false;\n    panel.querySelector("#google-btn").hidden=false;
     adminArea.hidden=true;
   }
 }
@@ -64,7 +64,7 @@ panel.querySelector("#auth-form").addEventListener("submit",async e=>{
   const {error}=await supabase.auth.signInWithPassword({email,password});
   message(error ? error.message : "Signed in successfully."); await refreshSession();
 });
-panel.querySelector("#signup-btn").addEventListener("click",async()=>{
+panel.querySelector("#google-btn").addEventListener("click",async()=>{\n  message("Connecting to Google…");\n  const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.href}});\n  if(error) message("Google sign-in error: "+error.message);\n});\npanel.querySelector("#signup-btn").addEventListener("click",async()=>{
   const email=panel.querySelector("#auth-email").value.trim(),password=panel.querySelector("#auth-password").value;
   if(!email || password.length<6){message("Enter an email and a password of at least 6 characters.");return;}
   const {error}=await supabase.auth.signUp({email,password});
