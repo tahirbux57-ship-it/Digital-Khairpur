@@ -72,6 +72,7 @@ button,.btn{border-radius:12px}footer{padding-bottom:18px}
    <form id="reportForm"><label for="category">Issue type</label><select id="category" required><option value="">Choose a category</option><option>Water supply</option><option>Road damage</option><option>Drainage / sewage</option><option>Garbage / cleanliness</option><option>Streetlight</option><option>School / education</option><option>Other public issue</option></select>
     <label for="area">Area / village / UC (optional)</label><input id="area" maxlength="90" placeholder="e.g. village or union council">
     <label for="details">What is the issue?</label><textarea id="details" maxlength="700" required placeholder="Describe the problem clearly, including a nearby public landmark if useful."></textarea>
+    <label for="reportPhoto">Attach a photo (optional)</label><input id="reportPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="small">One photo, maximum 5 MB. Avoid faces, identity documents or private information.</p>
     <div class="actions"><button type="submit">Submit report</button><button class="secondary" type="button" id="copyBtn">Copy report text</button></div><p class="small" style="margin-top:10px">When you submit, your report is saved for review by authorized Digital Khairpur admins. Do not include private or sensitive information.</p>
    </form>
   </section>
