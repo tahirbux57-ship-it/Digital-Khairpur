@@ -3,6 +3,13 @@ name: Build Digital Khairpur APK
 on:
   push:
     paths:
+      - 'index.html'
+      - 'supabase-config.js'
+      - 'supabase-integration.js'
+      - 'supabase/**'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
       - 'android/**'
       - 'assets/app-icon.svg'
       - 'scripts/create-android-icons.js'
@@ -25,6 +32,10 @@ jobs:
           node-version: '22'
       - name: Install icon-generation dependencies
         run: npm install --no-audit --no-fund
+      - name: Build web app and sync Android assets
+        run: |
+          npm run build
+          npx cap sync android
       - name: Generate branded Android icons
         run: npm run android:icons
       - name: Set up Java
