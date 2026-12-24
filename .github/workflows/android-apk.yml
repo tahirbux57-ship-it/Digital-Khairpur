@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'supabase-integration.js'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
