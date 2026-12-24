@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'supabase-integration.js'
+      - 'supabase-config.js'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
