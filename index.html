@@ -160,6 +160,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.add
  pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className=i===0?'active':'';b.innerHTML='<span>'+p.icon+'</span>'+p.label;b.addEventListener('click',()=>show(p.id));nav.appendChild(b)});
  document.body.appendChild(nav);
  function show(id){pages.forEach((p,i)=>{document.getElementById('page-'+p.id).classList.toggle('active',p.id===id);nav.children[i].classList.toggle('active',p.id===id)});window.scrollTo({top:0,behavior:'smooth'})}
+ if(location.hash==='#account')show('accountpage');
  const observer=new MutationObserver(()=>{const account=document.querySelector('#account');if(account&&!account.dataset.appPlaced){wrappers.accountpage.appendChild(account);account.dataset.appPlaced='1'}});
  observer.observe(main,{childList:true,subtree:true});
  const splash=document.getElementById('splash');window.addEventListener('load',()=>setTimeout(()=>splash.classList.add('hide'),1250));setTimeout(()=>splash.classList.add('hide'),2600);
