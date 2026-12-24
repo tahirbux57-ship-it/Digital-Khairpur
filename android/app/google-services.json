@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1091742865315",
+    "project_id": "digital-khairpur-a95d0",
+    "storage_bucket": "digital-khairpur-a95d0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091742865315:android:9d497cb10b66a012ab2c16",
+        "android_client_info": {
+          "package_name": "pk.digitalkhairpur.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtKwzgoLaJuNA1vxhrdNPvWoCI_fM_O38"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
