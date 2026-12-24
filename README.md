@@ -1,13 +1,18 @@
-# Digital Khairpur — Initial PWA Prototype
+# Digital Khairpur
 
-A responsive community-information prototype with:
-- Mobile-friendly website and installable PWA manifest.
-- Basic offline caching for the app shell.
-- Local issue-report form that prepares text for sharing or copying.
-- External links for scholarships, skills and youth programmes.
+A mobile-friendly community information app and Android WebView app for Khairpur.
 
-## Important limitation
-This is a front-end prototype. Reports are **not** uploaded, stored centrally, moderated, or automatically delivered to government departments. The share action opens the device share sheet; the user chooses where to send the report. This is not an official complaint system.
+## Features
+- Google sign-in and email/password sign-in through Supabase Auth.
+- Community issue reports saved to Supabase for admin review.
+- Volunteer registrations saved to Supabase.
+- Community announcements submitted as pending and published only after admin approval.
+- Admin dashboard for report status updates, volunteer review and announcement moderation.
+- Useful education, scholarship, jobs and skills links.
+- Installable PWA support and Android APK build workflow.
+
+## Important limitations
+Digital Khairpur is an independent community project, not a government service. Reports are not automatically sent to government departments and must not be presented as official complaints. Community announcements require human verification and admin approval before publication. Avoid collecting identity numbers, passwords, private addresses or unnecessary contact information.
 
 ## Publish with GitHub Pages
 1. Open repository **Settings → Pages**.
@@ -22,9 +27,9 @@ A secure backend/database, spam protection, moderation, privacy notice, and veri
 
 The app calls the Supabase Edge Function at `supabase/functions/notify-admin-login/index.ts`
 after a successful Google sign-in. The function verifies the user's Supabase access token,
-accepts Google-provider sessions only, and emails the admin name, Google email, new/existing
-account classification, UTC login time, login method, and Supabase user ID. It does not collect
-passwords, OTPs, IP addresses, or device identifiers.
+accepts the configured admin Google account only, and emails the admin name, Google email,
+new/existing account classification, UTC login time, login method, and Supabase user ID.
+It does not collect passwords, OTPs, IP addresses, or device identifiers.
 
 To activate email delivery:
 1. Deploy the `notify-admin-login` Edge Function in Supabase.
