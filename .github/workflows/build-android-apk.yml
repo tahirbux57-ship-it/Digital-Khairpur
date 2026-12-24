@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'assets/app-icon.svg'
+      - 'scripts/create-android-icons.js'
+      - 'package.json'
       - '.github/workflows/build-android-apk.yml'
   workflow_dispatch:
 
@@ -16,6 +19,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install icon-generation dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate branded Android icons
+        run: npm run android:icons
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
