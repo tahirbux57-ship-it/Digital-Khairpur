@@ -26,13 +26,43 @@ label{display:block;font-weight:650;margin:12px 0 6px;font-size:14px}input,selec
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17352d;color:white;padding:11px 16px;border-radius:99px;display:none;max-width:90%;font-size:13px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{padding-left:18px;padding-right:18px}}
+
+/* Tahir Enterprises app shell */
+:root{--bg:#f3f7f5;--green:#0d6048;--green2:#178565;--ink:#153b30;--line:#e2ebe6}
+body{background:#f3f7f5;padding-bottom:88px}
+header{padding:16px 18px 20px;background:linear-gradient(145deg,#0b4938,#168260)}
+header .hero{margin:16px auto 0}header .hero h1{font-size:27px}
+.top .logo{border-radius:15px;overflow:hidden}.top .logo img{width:100%;height:100%;object-fit:cover}
+.brand{font-size:18px}.tag{letter-spacing:.5px}
+main{max-width:760px;margin:14px auto;padding:0 13px 30px}
+.notice{border-radius:13px;font-size:12px}
+.app-page{display:none;animation:pageIn .22s ease}.app-page.active{display:block}
+.app-page .grid{display:grid;grid-template-columns:1fr;gap:12px}
+.app-page .card{border-radius:17px;padding:17px;box-shadow:0 5px 18px #153b3010}
+.app-page .wide{grid-column:auto}
+.app-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #dce8e1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.app-nav button{background:transparent;color:#6b7e75;border-radius:12px;padding:7px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:650}
+.app-nav button span{font-size:19px;line-height:1.2}.app-nav button.active{background:#e7f3ed;color:#0d6048}
+.app-head{display:flex;align-items:center;gap:10px;margin:12px 3px 14px}.app-head h2{margin:0;font-size:21px}.app-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+#splash{position:fixed;inset:0;z-index:1000;background:linear-gradient(155deg,#0b4938,#168260);display:flex;align-items:center;justify-content:center;color:white;transition:opacity .35s ease}
+#splash.hide{opacity:0;pointer-events:none}#splash .splash-inner{text-align:center}
+#splash img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 35px #062c2180}
+#splash .splash-brand{font-size:25px;font-weight:800;letter-spacing:.3px;margin-top:18px}
+#splash .splash-sub{font-size:12px;letter-spacing:2px;opacity:.8;margin-top:5px}
+#splash .loader{width:34px;height:3px;background:#ffffff55;border-radius:9px;margin:26px auto 0;overflow:hidden}
+#splash .loader:after{content:"";display:block;height:100%;width:45%;background:#fff;animation:loadbar .9s ease-in-out infinite alternate}
+@keyframes loadbar{from{transform:translateX(-10%)}to{transform:translateX(140%)}}
+@keyframes pageIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+button,.btn{border-radius:12px}footer{padding-bottom:18px}
+@media(min-width:700px){.app-nav{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}.app-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-page .wide{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div class="logo">🌿</div><div><div class="brand">Digital Khairpur</div><div class="tag">Community • Information • Positive change</div></div></div>
+ <div class="top"><div class="logo"><img src="icon.svg" alt="Digital Khairpur icon" style="width:100%;height:100%"></div><div><div class="brand">Digital Khairpur</div><div class="tag">Community • Information • Positive change</div></div></div>
  <div class="hero"><h1>Be part of a better Khairpur.</h1><p>A simple community project to share useful information, highlight local needs and connect people with opportunities.</p></div>
 </header>
+<div id="splash" aria-label="Loading Digital Khairpur"><div class="splash-inner"><img src="icon.svg" alt="Digital Khairpur app icon"><div class="splash-brand">Tahir Enterprises</div><div class="splash-sub">PRESENTS</div><div class="loader"></div></div></div>
 <main>
  <div class="notice"><strong>Community service notice:</strong> Digital Khairpur is an independent community project, not an official government service. Reports are stored for review by authorized project admins and are not automatically sent to government authorities.</div>
  <div class="grid">
@@ -87,4 +117,38 @@ document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preven
 \nif('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 <script type="module" src="./supabase-integration.js"></script>
+
+<script>
+(function(){
+ const main=document.querySelector('main');
+ const notice=main.querySelector('.notice');
+ const original=[...main.querySelectorAll(':scope > .grid > .card')];
+ const pages=[
+  {id:'home',label:'Home',icon:'⌂',title:'Welcome',desc:'Community information and services'},
+  {id:'reportpage',label:'Report',icon:'＋',title:'Report an issue',desc:'Share a local problem for review'},
+  {id:'discover',label:'Explore',icon:'▦',title:'Explore Khairpur',desc:'Opportunities, projects and useful links'},
+  {id:'volunteerpage',label:'Volunteer',icon:'♡',title:'Get involved',desc:'Support positive community work'},
+  {id:'accountpage',label:'Account',icon:'☻',title:'Your account',desc:'Sign in and manage submissions'}
+ ];
+ const wrappers={};
+ pages.forEach(p=>{const w=document.createElement('section');w.className='app-page'+(p.id==='home'?' active':'');w.id='page-'+p.id;w.innerHTML='<div class="app-head"><div><h2>'+p.title+'</h2><p>'+p.desc+'</p></div></div><div class="grid"></div>';main.appendChild(w);wrappers[p.id]=w.querySelector('.grid')});
+ if(notice)wrappers.home.appendChild(notice);
+ original.forEach((card,i)=>{
+  if(i<2)wrappers.home.appendChild(card);
+  else if(card.id==='report')wrappers.reportpage.appendChild(card);
+  else if(['opportunities','projects','jobs'].includes(card.id))wrappers.discover.appendChild(card);
+  else if(['volunteer'].includes(card.id))wrappers.volunteerpage.appendChild(card);
+  else if(card.id==='account')wrappers.accountpage.appendChild(card);
+  else wrappers.volunteerpage.appendChild(card);
+ });
+ const nav=document.createElement('nav');nav.className='app-nav';nav.setAttribute('aria-label','Main navigation');
+ pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className=i===0?'active':'';b.innerHTML='<span>'+p.icon+'</span>'+p.label;b.addEventListener('click',()=>show(p.id));nav.appendChild(b)});
+ document.body.appendChild(nav);
+ function show(id){pages.forEach((p,i)=>{document.getElementById('page-'+p.id).classList.toggle('active',p.id===id);nav.children[i].classList.toggle('active',p.id===id)});window.scrollTo({top:0,behavior:'smooth'})}
+ const observer=new MutationObserver(()=>{const account=document.querySelector('#account');if(account&&!account.dataset.appPlaced){wrappers.accountpage.appendChild(account);account.dataset.appPlaced='1'}});
+ observer.observe(main,{childList:true,subtree:true});
+ const splash=document.getElementById('splash');window.addEventListener('load',()=>setTimeout(()=>splash.classList.add('hide'),1250));setTimeout(()=>splash.classList.add('hide'),2600);
+})();
+</script>
+
 </body></html>
