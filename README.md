@@ -17,3 +17,21 @@ This is a front-end prototype. Reports are **not** uploaded, stored centrally, m
 
 ## Next version
 A secure backend/database, spam protection, moderation, privacy notice, and verified official contacts are needed before receiving reports centrally. Obtain permission before presenting any organization as an official partner.
+
+## Google sign-in admin email notifications
+
+The app calls the Supabase Edge Function at `supabase/functions/notify-admin-login/index.ts`
+after a successful Google sign-in. The function verifies the user's Supabase access token,
+accepts Google-provider sessions only, and emails the admin name, Google email, new/existing
+account classification, UTC login time, login method, and Supabase user ID. It does not collect
+passwords, OTPs, IP addresses, or device identifiers.
+
+To activate email delivery:
+1. Deploy the `notify-admin-login` Edge Function in Supabase.
+2. Add the Edge Function secret `RESEND_API_KEY` from your Resend account.
+3. Optionally set `ADMIN_NOTIFICATION_EMAIL` (defaults to the project admin address) and
+   `RESEND_FROM_EMAIL` (defaults to Resend's test sender). For production delivery, verify
+   your sending domain with Resend and set `RESEND_FROM_EMAIL` to that verified sender.
+4. Test by signing in with Google. Email/password sign-ins do not trigger this notification.
+
+The browser contains no email-provider secret; the Resend key stays server-side.
