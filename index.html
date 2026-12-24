@@ -122,7 +122,7 @@ document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preven
 (function(){
  const main=document.querySelector('main');
  const notice=main.querySelector('.notice');
- const original=[...main.querySelectorAll(':scope > .grid > .card')];
+ const original=[...main.querySelectorAll(':scope > .grid > .card'),...main.querySelectorAll(':scope > .card')];
  const pages=[
   {id:'home',label:'Home',icon:'⌂',title:'Welcome',desc:'Community information and services'},
   {id:'reportpage',label:'Report',icon:'＋',title:'Report an issue',desc:'Share a local problem for review'},
