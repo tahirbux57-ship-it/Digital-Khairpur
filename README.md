@@ -35,3 +35,12 @@ To activate email delivery:
 4. Test by signing in with Google. Email/password sign-ins do not trigger this notification.
 
 The browser contains no email-provider secret; the Resend key stays server-side.
+
+## Google sign-in from the Android app
+
+The Android app opens Google's consent page in the system browser and returns to the app
+through `pk.digitalkhairpur.app://login-callback/`. Add that exact URL to the Supabase
+project's **Authentication → URL Configuration → Redirect URLs** allowlist. Keep the
+GitHub Pages site URL in that list for browser sign-in. In the Google OAuth client, the
+authorized redirect URI remains Supabase's callback URL:
+`https://uaxhkngxkykymvofjdoh.supabase.co/auth/v1/callback`.

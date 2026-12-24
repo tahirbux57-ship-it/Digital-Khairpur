@@ -16,13 +16,18 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        CookieManager.getInstance().setAcceptCookie(true);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(createWebView(), true);
+        CookieManager cookies = CookieManager.getInstance();
+        cookies.setAcceptCookie(true);
+        createWebView();
+        cookies.setAcceptThirdPartyCookies(webView, true);
+        String initialUrl = callbackUrl(getIntent());
+        webView.loadUrl(initialUrl == null ? HOME : initialUrl);
     }
 
     private WebView createWebView() {
         webView = new WebView(this);
         WebSettings s = webView.getSettings();
+        s.setUserAgentString(s.getUserAgentString() + " DigitalKhairpurApp");
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
@@ -41,8 +46,33 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(webView);
-        webView.loadUrl(HOME);
         return webView;
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String url = callbackUrl(intent);
+        if (url != null && webView != null) webView.loadUrl(url);
+    }
+
+    private String callbackUrl(Intent intent) {
+        Uri callback = intent == null ? null : intent.getData();
+        if (callback == null
+                || !"pk.digitalkhairpur.app".equals(callback.getScheme())
+                || !"login-callback".equals(callback.getHost())) return null;
+
+        Uri.Builder destination = Uri.parse(HOME).buildUpon();
+        String code = callback.getQueryParameter("code");
+        if (code != null && !code.isEmpty()) {
+            destination.appendQueryParameter("code", code);
+        } else {
+            String error = callback.getQueryParameter("error_description");
+            if (error == null || error.isEmpty()) error = callback.getQueryParameter("error");
+            if (error == null || error.isEmpty()) error = "Google sign-in could not be completed.";
+            destination.appendQueryParameter("auth_error", error);
+        }
+        return destination.fragment("account").build().toString();
     }
 
     @Override public void onBackPressed() {
