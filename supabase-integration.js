@@ -68,6 +68,7 @@ async function registerPushForSession(session){
     await push.addListener("pushNotificationReceived",()=>{loadMyNotifications();});
     await push.addListener("pushNotificationActionPerformed",()=>{loadMyNotifications();});
   }
+  try{await push.createChannel({id:"default",name:"Digital Khairpur",description:"Report status notifications",importance:4,vibration:true});}catch(channelError){console.warn("Notification channel setup failed",channelError);}
   let permission=await push.checkPermissions();
   if(permission.receive!=="granted") permission=await push.requestPermissions();
   if(permission.receive!=="granted") return {ok:false,message:"Notification permission was not allowed on this phone."};
