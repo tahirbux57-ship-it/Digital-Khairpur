@@ -1,0 +1,2 @@
+Digital Khairpur Android build v1.1.0
+Google OAuth redirect fix included in hosted web app.
