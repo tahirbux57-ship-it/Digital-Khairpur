@@ -40,7 +40,7 @@ main{max-width:760px;margin:14px auto;padding:0 13px 30px}
 .app-page .grid{display:grid;grid-template-columns:1fr;gap:12px}
 .app-page .card{border-radius:17px;padding:17px;box-shadow:0 5px 18px #153b3010}
 .app-page .wide{grid-column:auto}
-.app-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #dce8e1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.app-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #dce8e1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .app-nav button{background:transparent;color:#6b7e75;border-radius:12px;padding:7px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:650}
 .app-nav button span{font-size:19px;line-height:1.2}.app-nav button.active{background:#e7f3ed;color:#0d6048}
 .app-head{display:flex;align-items:center;gap:10px;margin:12px 3px 14px}.app-head h2{margin:0;font-size:21px}.app-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
@@ -103,6 +103,17 @@ button,.btn{border-radius:12px}footer{padding-bottom:18px}
    <form id="volunteerForm"><label for="vname">First name or nickname</label><input id="vname" maxlength="50" required placeholder="Your name"><label for="varea">Area (optional)</label><input id="varea" maxlength="80" placeholder="Village / UC"><label for="vskill">How would you like to help?</label><select id="vskill"><option>Community research</option><option>Design & social media</option><option>Translation</option><option>Education support</option><option>Clean-up awareness</option><option>Other</option></select><div class="actions"><button type="submit">Send volunteer interest</button></div><p class="small">This opens your email app; it does not create a central volunteer database. If under 18, get parent/guardian permission before sharing contact details or joining activities.</p></form>
   </section>
   <section class="card"><h2>💡 Suggest a feature</h2><p>Tell us what should be added to Digital Khairpur.</p><div class="actions"><a class="btn secondary" href="mailto:tahirbux57@gmail.com?subject=Digital%20Khairpur%20feature%20idea">Email your idea</a></div></section>
+
+  <section class="card wide" id="updates"><h2>📢 Community events & announcements</h2><p>Share a public event, school activity, community meeting or useful local announcement for review. Do not post private phone numbers, personal addresses or unverified allegations.</p>
+   <div class="resource"><strong>How this works</strong><p>Submissions open an email draft to the Digital Khairpur team. Nothing is published automatically; details should be checked before sharing with the community.</p></div>
+   <form id="communityUpdateForm"><label for="updateType">Update type</label><select id="updateType" required><option value="">Choose a type</option><option>Community event</option><option>School / education announcement</option><option>Public meeting</option><option>Health awareness activity</option><option>Local public notice</option><option>Other useful update</option></select>
+    <label for="updateTitle">Title</label><input id="updateTitle" maxlength="100" required placeholder="Short announcement title">
+    <label for="updateArea">Area / town (optional)</label><input id="updateArea" maxlength="80" placeholder="Khairpur / area">
+    <label for="updateDate">Event date (optional)</label><input id="updateDate" type="date">
+    <label for="updateDetails">Details and public source (if available)</label><textarea id="updateDetails" maxlength="900" required placeholder="Explain what people should know. Include an official public link if available."></textarea>
+    <div class="actions"><button type="submit">Send for review</button></div><p class="small">Please share only information you are allowed to publish. The team must verify an update before reposting it.</p>
+   </form>
+  </section>
 </main>
 <footer>Digital Khairpur • Independent youth-led prototype<br>Not affiliated with any government department.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -114,6 +125,8 @@ document.getElementById('reportForm').addEventListener('submit',async e=>{e.prev
 document.getElementById('copyBtn').addEventListener('click',async()=>{reportText=buildReport();if(!reportText)return;try{await navigator.clipboard.writeText(reportText);toast('Report copied. You can paste it into WhatsApp.')}catch(err){toast('Copy not available in this browser.')}});
 
 document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('vname').value.trim(),area=document.getElementById('varea').value.trim(),skill=document.getElementById('vskill').value;const subject=encodeURIComponent('Digital Khairpur volunteer interest');const body=encodeURIComponent('Name: '+name+'\\nArea: '+(area||'Not specified')+'\\nInterest: '+skill+'\\n\\nI understand this is an independent community project.');location.href='mailto:tahirbux57@gmail.com?subject='+subject+'&body='+body;});
+
+document.getElementById('communityUpdateForm')?.addEventListener('submit',e=>{e.preventDefault();const type=document.getElementById('updateType').value,title=document.getElementById('updateTitle').value.trim(),area=document.getElementById('updateArea').value.trim(),date=document.getElementById('updateDate').value,details=document.getElementById('updateDetails').value.trim();const subject=encodeURIComponent('Digital Khairpur — community update for review');const body=encodeURIComponent('Type: '+type+'\\nTitle: '+title+'\\nArea: '+(area||'Not specified')+'\\nDate: '+(date||'Not specified')+'\\nDetails / public source: '+details+'\\n\\nPlease review and verify before publication.');location.href='mailto:tahirbux57@gmail.com?subject='+subject+'&body='+body;});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 <script type="module" src="./supabase-integration.js"></script>
@@ -126,6 +139,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.add
  const pages=[
   {id:'home',label:'Home',icon:'⌂',title:'Welcome',desc:'Community information and services'},
   {id:'reportpage',label:'Report',icon:'＋',title:'Report an issue',desc:'Share a local problem for review'},
+  {id:'updates',label:'Updates',icon:'▤',title:'Community updates',desc:'Share local events and useful announcements'},
   {id:'discover',label:'Explore',icon:'▦',title:'Explore Khairpur',desc:'Opportunities, projects and useful links'},
   {id:'volunteerpage',label:'Volunteer',icon:'♡',title:'Get involved',desc:'Support positive community work'},
   {id:'accountpage',label:'Account',icon:'☻',title:'Your account',desc:'Sign in and manage submissions'}
@@ -136,6 +150,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.add
  original.forEach((card,i)=>{
   if(i<2)wrappers.home.appendChild(card);
   else if(card.id==='report')wrappers.reportpage.appendChild(card);
+  else if(card.id==='updates')wrappers.updates.appendChild(card);
   else if(['opportunities','projects','jobs'].includes(card.id))wrappers.discover.appendChild(card);
   else if(['volunteer'].includes(card.id))wrappers.volunteerpage.appendChild(card);
   else if(card.id==='account')wrappers.accountpage.appendChild(card);
