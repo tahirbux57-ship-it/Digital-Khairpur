@@ -114,7 +114,7 @@ document.getElementById('reportForm').addEventListener('submit',async e=>{e.prev
 document.getElementById('copyBtn').addEventListener('click',async()=>{reportText=buildReport();if(!reportText)return;try{await navigator.clipboard.writeText(reportText);toast('Report copied. You can paste it into WhatsApp.')}catch(err){toast('Copy not available in this browser.')}});
 
 document.getElementById('volunteerForm')?.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('vname').value.trim(),area=document.getElementById('varea').value.trim(),skill=document.getElementById('vskill').value;const subject=encodeURIComponent('Digital Khairpur volunteer interest');const body=encodeURIComponent('Name: '+name+'\\nArea: '+(area||'Not specified')+'\\nInterest: '+skill+'\\n\\nI understand this is an independent community project.');location.href='mailto:tahirbux57@gmail.com?subject='+subject+'&body='+body;});
-\nif('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 <script type="module" src="./supabase-integration.js"></script>
 
