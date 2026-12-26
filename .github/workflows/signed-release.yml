@@ -40,6 +40,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
       - name: Install dependencies
         run: npm install
 
@@ -86,10 +96,7 @@ jobs:
 
       - name: Verify release signatures
         run: |
-          jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-release-unsigned.apk 2>/dev/null || true
           $ANDROID_HOME/build-tools/36.0.0/apksigner verify --verbose android/app/build/outputs/apk/release/app-release.apk
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
 
       - name: Upload signed release files
         uses: actions/upload-artifact@v4
