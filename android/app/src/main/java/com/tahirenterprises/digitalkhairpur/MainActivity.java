@@ -47,19 +47,19 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
-    protected void onPause() {
+    public void onPause() {
         if (bannerAdView != null) bannerAdView.pause();
         super.onPause();
     }
 
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
         if (bannerAdView != null) bannerAdView.resume();
     }
 
     @Override
-    protected void onDestroy() {
+    public void onDestroy() {
         if (bannerAdView != null) {
             bannerAdView.destroy();
             bannerAdView = null;
