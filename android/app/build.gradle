@@ -3,6 +3,11 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def releaseKeystorePath = System.getenv('ANDROID_KEYSTORE_PATH') ?: 'digital-khairpur-release.jks'
+def releaseStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+
 android {
     namespace 'com.tahirenterprises.digitalkhairpur'
     compileSdk 36
@@ -13,6 +18,25 @@ android {
         targetSdk 35
         versionCode 5
         versionName '1.4.0'
+    }
+
+    signingConfigs {
+        release {
+            if (releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
+                storeFile file(releaseKeystorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 }
 
